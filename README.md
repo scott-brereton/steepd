@@ -97,8 +97,10 @@ sign-in form says so.
 
 ### Deploying
 
-The `Dockerfile` builds a self-contained image; `railway.toml` is the configuration the
-hosted service uses on Railway. Mount a persistent volume at `DATA_DIR` (the image
+The `Dockerfile` builds a self-contained image. `.railway/railway.ts` holds the hosted
+service's Railway settings: the Dockerfile build, the health check, the restart policy and
+the volume. Run `npm install --prefix .railway` once, then `railway config plan` to compare
+it with the live service and `railway config apply` to push changes. Mount a persistent volume at `DATA_DIR` (the image
 defaults it to `/data`). `ops/uptime-worker` is an optional Cloudflare Worker that polls
 `/healthz` every five minutes and emails you when the service goes down, comes back, or
 runs low on disk.
